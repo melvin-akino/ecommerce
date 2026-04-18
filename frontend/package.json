@@ -1,0 +1,27 @@
+{
+  "name": "ecommerce-frontend",
+  "version": "1.0.0",
+  "description": "Next.js frontend for Philippine e-commerce platform",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "echo 'lint'",
+    "test": "echo 'test'"
+  },
+  "dependencies": {
+    "next": "^12.0.0",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "zustand": "^3.7.2",
+    "axios": "^0.21.4",
+    "react-hot-toast": "^2.2.0",
+    "react-icons": "^4.3.1",
+    "tailwindcss": "^2.2.17",
+    "date-fns": "^2.28.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.7",
+    "postcss": "^8.4.14"
+  }
+}
