@@ -1,11 +1,19 @@
 'use client';
 import Link from 'next/link';
-import { Facebook, Instagram, Twitter, Youtube, Mail } from 'lucide-react';
+import { Facebook, Instagram, Twitter, Mail, Phone, MapPin } from 'lucide-react';
 import { useLanguageStore } from '@/store/languageStore';
+import { useSiteStore } from '@/store/siteStore';
 
 export default function Footer() {
   const { t } = useLanguageStore();
+  const { settings } = useSiteStore();
   const year = new Date().getFullYear();
+
+  const socials = [
+    { Icon: Facebook, href: settings.social_facebook, label: 'Facebook' },
+    { Icon: Instagram, href: settings.social_instagram, label: 'Instagram' },
+    { Icon: Twitter, href: settings.social_twitter, label: 'Twitter' },
+  ].filter((s) => s.href);
 
   return (
     <footer className="bg-gray-900 text-gray-300">
@@ -14,24 +22,50 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
-              <span className="text-2xl font-extrabold text-white">Your Store</span>
-              <span className="text-xs font-bold text-ph-yellow bg-ph-blue px-1.5 py-0.5 rounded">PH</span>
+              {settings.logo_url ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img src={settings.logo_url} alt={settings.company_name} className="h-8 w-auto object-contain brightness-0 invert" />
+              ) : (
+                <>
+                  <span className="text-xl font-extrabold text-white">{settings.company_name}</span>
+                  <span className="text-xs font-bold text-ph-yellow bg-ph-blue px-1.5 py-0.5 rounded">PH</span>
+                </>
+              )}
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed">
-              Your trusted online marketplace in the Philippines. Quality products, fast delivery.
-            </p>
-            <div className="flex space-x-4">
-              {[
-                { Icon: Facebook, href: '#' },
-                { Icon: Instagram, href: '#' },
-                { Icon: Twitter, href: '#' },
-                { Icon: Youtube, href: '#' },
-              ].map(({ Icon, href }) => (
-                <a key={href} href={href} className="text-gray-400 hover:text-white transition-colors">
-                  <Icon size={20} />
-                </a>
-              ))}
+            <p className="text-sm text-gray-400 leading-relaxed">{settings.company_tagline}</p>
+
+            {/* Contact info */}
+            <div className="space-y-1.5 text-xs text-gray-400">
+              {settings.contact_email && (
+                <div className="flex items-center gap-2">
+                  <Mail size={13} className="shrink-0 text-primary-400" />
+                  <a href={`mailto:${settings.contact_email}`} className="hover:text-white transition-colors">{settings.contact_email}</a>
+                </div>
+              )}
+              {settings.contact_phone && (
+                <div className="flex items-center gap-2">
+                  <Phone size={13} className="shrink-0 text-primary-400" />
+                  <a href={`tel:${settings.contact_phone}`} className="hover:text-white transition-colors">{settings.contact_phone}</a>
+                </div>
+              )}
+              {settings.contact_address && (
+                <div className="flex items-start gap-2">
+                  <MapPin size={13} className="shrink-0 mt-0.5 text-primary-400" />
+                  <span>{settings.contact_address}</span>
+                </div>
+              )}
             </div>
+
+            {/* Social links */}
+            {socials.length > 0 && (
+              <div className="flex space-x-3 pt-1">
+                {socials.map(({ Icon, href, label }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+                    <Icon size={18} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Quick Links */}
@@ -42,6 +76,7 @@ export default function Footer() {
                 ['/products', t.nav.products],
                 ['/account/orders', t.nav.orders],
                 ['/account/wishlist', t.nav.wishlist],
+                ['/help', 'Help Center'],
                 ['/auth/login', t.nav.login],
               ].map(([href, label]) => (
                 <li key={href}>
@@ -84,26 +119,16 @@ export default function Footer() {
                 </button>
               </div>
             </form>
-
             <div className="mt-6 space-y-2 text-xs text-gray-500">
-              <div className="flex items-center space-x-2">
-                <span className="text-green-500">✓</span>
-                <span>GCash | Maya | DragonPay | PayPal | COD</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <span className="text-green-500">✓</span>
-                <span>LBC | J&T Express | Ninja Van</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <span className="text-green-500">✓</span>
-                <span>SSL Secured | Data Protected</span>
-              </div>
+              <div className="flex items-center space-x-2"><span className="text-green-500">✓</span><span>GCash | Maya | DragonPay | PayPal | COD</span></div>
+              <div className="flex items-center space-x-2"><span className="text-green-500">✓</span><span>LBC | J&T Express | Ninja Van</span></div>
+              <div className="flex items-center space-x-2"><span className="text-green-500">✓</span><span>SSL Secured | Data Protected</span></div>
             </div>
           </div>
         </div>
 
         <div className="mt-10 pt-8 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between space-y-2 md:space-y-0 text-xs text-gray-500">
-          <p>{t.footer.rights.replace('{{year}}', String(year))}</p>
+          <p>© {year} {settings.company_name}. {t.footer.rights.replace('{{year}}', String(year)).split('.').slice(1).join('.').trim() || 'All rights reserved.'}</p>
           <p>{t.footer.made_in_ph} 🇵🇭</p>
         </div>
       </div>

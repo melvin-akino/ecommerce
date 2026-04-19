@@ -21,6 +21,8 @@ const shippingRoutes = require('./routes/shipping');
 const reviewRoutes = require('./routes/reviews');
 const wishlistRoutes = require('./routes/wishlist');
 const uploadRoutes = require('./routes/uploads');
+const settingsRoutes = require('./routes/settings');
+const docsRoutes = require('./routes/docs');
 
 const errorHandler = require('./middleware/errorHandler');
 const { csrfMiddleware, csrfErrorHandler } = require('./middleware/csrf');
@@ -113,6 +115,8 @@ app.use('/api/shipping', shippingRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/wishlist', wishlistRoutes);
 app.use('/api/uploads', uploadRoutes);
+app.use('/api/settings', settingsRoutes);
+app.use('/api/docs', docsRoutes);
 
 // CSRF error handler
 app.use(csrfErrorHandler);

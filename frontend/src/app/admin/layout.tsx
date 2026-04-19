@@ -1,10 +1,9 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, Package, ShoppingCart, Users, Tag, Star, BarChart3, LogOut, Menu } from 'lucide-react';
+import { LayoutDashboard, Package, ShoppingCart, Users, Tag, Star, LogOut, Menu, Loader2, Settings } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
-import { useState } from 'react';
 
 const NAV_ITEMS = [
   { href: '/admin', icon: LayoutDashboard, label: 'Dashboard' },
@@ -13,19 +12,29 @@ const NAV_ITEMS = [
   { href: '/admin/customers', icon: Users, label: 'Customers' },
   { href: '/admin/coupons', icon: Tag, label: 'Coupons' },
   { href: '/admin/reviews', icon: Star, label: 'Reviews' },
+  { href: '/admin/settings', icon: Settings, label: 'Settings' },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { user, isAuthenticated, logout } = useAuthStore();
+  const { user, isAuthenticated, logout, _hasHydrated } = useAuthStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
+    if (!_hasHydrated) return;
     if (!isAuthenticated || !['admin', 'super_admin'].includes(user?.role ?? '')) {
-      router.push('/');
+      router.replace(`/auth/login?redirect=${encodeURIComponent(pathname)}`);
     }
-  }, [isAuthenticated, user, router]);
+  }, [_hasHydrated, isAuthenticated, user, router, pathname]);
+
+  if (!_hasHydrated || !isAuthenticated || !['admin', 'super_admin'].includes(user?.role ?? '')) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-100">
+        <Loader2 className="w-8 h-8 animate-spin text-primary-600" />
+      </div>
+    );
+  }
 
   const handleLogout = async () => {
     await logout();

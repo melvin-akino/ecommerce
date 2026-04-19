@@ -45,7 +45,9 @@
     "connect-redis": "^7.1.0",
     "joi": "^17.10.1",
     "compression": "^1.7.4",
-    "xss": "^1.0.14"
+    "xss": "^1.0.14",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
     "nodemon": "^3.0.1",

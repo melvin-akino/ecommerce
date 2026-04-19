@@ -5,6 +5,7 @@ import { ShoppingCart, Heart, User, Search, Menu, X, ChevronDown, Globe } from '
 import { useAuthStore } from '@/store/authStore';
 import { useCartStore } from '@/store/cartStore';
 import { useLanguageStore } from '@/store/languageStore';
+import { useSiteStore } from '@/store/siteStore';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 
@@ -12,6 +13,7 @@ export default function Header() {
   const { user, isAuthenticated, logout } = useAuthStore();
   const { itemCount } = useCartStore();
   const { t, toggle, language } = useLanguageStore();
+  const { settings } = useSiteStore();
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -48,9 +50,16 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <span className="text-2xl font-extrabold text-primary-600">Your Store</span>
-            <span className="text-xs font-bold text-ph-yellow bg-ph-blue px-1.5 py-0.5 rounded">PH</span>
+          <Link href="/" className="flex items-center space-x-2 min-w-0 shrink-0">
+            {settings.logo_url ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img src={settings.logo_url} alt={settings.company_name} className="h-9 w-auto object-contain" />
+            ) : (
+              <>
+                <span className="text-2xl font-extrabold text-primary-600 truncate max-w-[160px]">{settings.company_name}</span>
+                <span className="text-xs font-bold text-ph-yellow bg-ph-blue px-1.5 py-0.5 rounded shrink-0">PH</span>
+              </>
+            )}
           </Link>
 
           {/* Search — desktop */}

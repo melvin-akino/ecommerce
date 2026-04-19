@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
 import QueryProvider from '@/components/providers/QueryProvider';
+import ThemeProvider from '@/components/providers/ThemeProvider';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={inter.className}>
         <QueryProvider>
+          <ThemeProvider>
           {children}
           <Toaster
             position="top-right"
@@ -39,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               error: { iconTheme: { primary: '#ef4444', secondary: '#fff' } },
             }}
           />
+          </ThemeProvider>
         </QueryProvider>
       </body>
     </html>

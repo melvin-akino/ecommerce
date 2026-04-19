@@ -12,7 +12,7 @@ router.post('/register',
     body('last_name').trim().notEmpty().isLength({ max: 100 }),
     body('email').isEmail().normalizeEmail(),
     body('password').isLength({ min: 8 }).matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/),
-    body('phone').optional().isMobilePhone('fil-PH'),
+    body('phone').optional().isMobilePhone('any'),
   ],
   validate,
   authController.register
